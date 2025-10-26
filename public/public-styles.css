@@ -1,0 +1,965 @@
+/* ============================================
+   AUTOMARKET - ESTILOS PÚBLICOS
+   ============================================ */
+
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   NAVEGACIÓN - Estilo Glass Oscuro
+   ============================================ */
+.nav-glass {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 0;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+}
+
+.nav-glass img {
+    height: 60px;
+    display: block;
+}
+
+/* ============================================
+   HEADER HERO - Sección de Bienvenida con Video
+   ============================================ */
+.hero-header {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+/* Video de fondo en lugar de imagen */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Overlay oscuro sobre el video */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Contenido del hero sobre el video */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Efecto cascada para el título */
+.hero-header h1 {
+    font-size: 64px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-header h1 .word {
+    display: inline-flex;
+}
+
+.hero-header h1 .char {
+    position: relative;
+    display: inline-block;
+    animation: falls 0.8s ease forwards;
+    opacity: 0;
+}
+
+/* Animación de cascada para cada letra */
+@keyframes falls {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) rotateX(-90deg);
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+/* Delays escalonados para cada letra */
+.hero-header h1 .char:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.hero-header h1 .char:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.hero-header h1 .char:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.hero-header h1 .char:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.hero-header h1 .char:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.hero-header h1 .char:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+.hero-header h1 .char:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.hero-header h1 .char:nth-child(8) {
+    animation-delay: 0.8s;
+}
+
+.hero-header h1 .char:nth-child(9) {
+    animation-delay: 0.9s;
+}
+
+.hero-header h1 .char:nth-child(10) {
+    animation-delay: 1s;
+}
+
+.hero-header h1 .char:nth-child(11) {
+    animation-delay: 1.1s;
+}
+
+.hero-header h1 .char:nth-child(12) {
+    animation-delay: 1.2s;
+}
+
+.hero-header h1 .char:nth-child(13) {
+    animation-delay: 1.3s;
+}
+
+.hero-header h1 .char:nth-child(14) {
+    animation-delay: 1.4s;
+}
+
+.hero-header h1 .char:nth-child(15) {
+    animation-delay: 1.5s;
+}
+
+.hero-header p {
+    font-size: 20px;
+    max-width: 900px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 60px;
+    text-shadow: 1px 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-header p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Botón circular con flecha hacia abajo */
+.scroll-down {
+    width: 60px;
+    height: 60px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: bounce 2s infinite;
+}
+
+.scroll-down:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-down svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffffff;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* ============================================
+   SECCIÓN DE AUTOS - Diseño Alternado
+   ============================================ */
+.autos-section {
+    background: #0a0a0a;
+    padding-top: 60px;
+}
+
+.auto-showcase {
+    position: relative;
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+/* Animación de aparición cuando el elemento es visible */
+.auto-showcase.visible {
+    opacity: 1;
+}
+
+/* Imagen de fondo del auto */
+.auto-bg {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 1s ease;
+}
+
+/* Auto con datos a la derecha - imagen entra desde la izquierda */
+.auto-showcase.right {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+}
+
+.auto-showcase.right .auto-bg {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+.auto-showcase.right.visible .auto-bg {
+    transform: translateX(0);
+}
+
+.auto-showcase.right .auto-content {
+    margin-left: auto;
+    margin-right: 80px;
+}
+
+/* Auto con datos a la izquierda - imagen entra desde la derecha */
+.auto-showcase.left {
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+}
+
+.auto-showcase.left .auto-bg {
+    right: 0;
+    transform: translateX(100%);
+}
+
+.auto-showcase.left.visible .auto-bg {
+    transform: translateX(0);
+}
+
+.auto-showcase.left .auto-content {
+    margin-left: 80px;
+    margin-right: auto;
+}
+
+/* ============================================
+   TARJETA DE INFORMACIÓN - Estilo Glass Oscuro
+   ============================================ */
+.auto-content {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+    /* Estilo glass oscuro igual al nav */
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 60px 40px;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.8s ease;
+}
+
+/* Animación de destello suave cuando aparece */
+.auto-showcase.visible .auto-content {
+    transform: translateY(0);
+    opacity: 1;
+    animation: shimmer 1.5s ease;
+}
+
+@keyframes shimmer {
+    0% {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 8px 48px rgba(255, 255, 255, 0.2), 0 0 60px rgba(255, 255, 255, 0.1);
+    }
+
+    100% {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+}
+
+/* Nombre del auto - más grande que el precio */
+.auto-content h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.auto-content .year {
+    font-size: 18px;
+    color: #b0b0b0;
+    margin-bottom: 20px;
+}
+
+/* Precio del auto - más pequeño que el nombre */
+.auto-content .price {
+    font-size: 32px;
+    font-weight: 700;
+    color: #4a9eff;
+    margin-bottom: 20px;
+}
+
+.auto-content .description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #d0d0d0;
+    margin-bottom: 30px;
+}
+
+/* ============================================
+   BOTONES DE ACCIÓN
+   ============================================ */
+.auto-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn {
+    flex: 1;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.btn-whatsapp:hover {
+    background: #20ba5a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+.btn-visualizar {
+    background: #4a9eff;
+    color: white;
+}
+
+.btn-visualizar:hover {
+    background: #3a8eef;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 158, 255, 0.4);
+}
+
+/* ============================================
+   MODAL - Visualización 3D
+   ============================================ */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    background: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(90deg);
+}
+
+.modal-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 20px;
+    text-align: center;
+    color: #666;
+}
+
+footer a {
+    color: #4a9eff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #3a8eef;
+    text-decoration: underline;
+}
+
+/* ============================================
+   ESTADO VACÍO
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 100px 20px;
+    color: #666;
+}
+
+.empty-state h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+    color: #999;
+}
+
+/* ============================================
+   SECCIÓN NUESTROS NÚMEROS
+   ============================================ */
+.numeros-section {
+    background: #0a0a0a;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.numeros-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.numeros-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.numeros-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.numeros-header h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.numeros-header p {
+    font-size: 18px;
+    color: #b0b0b0;
+}
+
+.numeros-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.numeros-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.stat-item {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+
+.numeros-container.visible .stat-item:nth-child(1) {
+    animation: slideInLeft 0.8s ease 0.2s forwards;
+}
+
+.numeros-container.visible .stat-item:nth-child(2) {
+    animation: slideInLeft 0.8s ease 0.4s forwards;
+}
+
+.numeros-container.visible .stat-item:nth-child(3) {
+    animation: slideInLeft 0.8s ease 0.6s forwards;
+}
+
+@keyframes slideInLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.stat-number {
+    font-size: 72px;
+    font-weight: 700;
+    color: #4a9eff;
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(74, 158, 255, 0.5);
+}
+
+.stat-label {
+    font-size: 20px;
+    color: #d0d0d0;
+    font-weight: 500;
+}
+
+.numeros-video {
+    position: relative;
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease;
+}
+
+.numeros-container.visible .numeros-video {
+    animation: zoomIn 1s ease 0.5s forwards;
+}
+
+@keyframes zoomIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Estilos para el video real */
+.video-player {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #000;
+}
+
+/* Mantener estilos del placeholder por si no hay video */
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-placeholder::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(74, 158, 255, 0.1) 50%, transparent 70%);
+    animation: shimmerVideo 3s infinite;
+}
+
+@keyframes shimmerVideo {
+    0% {
+        transform: translateX(-100%) translateY(-100%);
+    }
+
+    100% {
+        transform: translateX(100%) translateY(100%);
+    }
+}
+
+.play-button {
+    width: 80px;
+    height: 80px;
+    background: rgba(74, 158, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.play-button:hover {
+    background: #4a9eff;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(74, 158, 255, 0.6);
+}
+
+.play-button svg {
+    width: 32px;
+    height: 32px;
+    fill: white;
+    margin-left: 4px;
+}
+
+/* ============================================
+   SECCIÓN TESTIMONIOS
+   ============================================ */
+.testimonios-section {
+    background: #0f0f0f;
+    padding: 100px 20px;
+    position: relative;
+}
+
+.testimonios-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+}
+
+.testimonios-container.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.testimonios-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.testimonios-header h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.testimonios-header p {
+    font-size: 18px;
+    color: #b0b0b0;
+}
+
+.testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.testimonio-card {
+    background: rgba(20, 20, 20, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(30px) rotateX(10deg);
+    transition: all 0.5s ease;
+}
+
+.testimonios-container.visible .testimonio-card:nth-child(1) {
+    animation: floatIn 0.8s ease 0.2s forwards;
+}
+
+.testimonios-container.visible .testimonio-card:nth-child(2) {
+    animation: floatIn 0.8s ease 0.4s forwards;
+}
+
+.testimonios-container.visible .testimonio-card:nth-child(3) {
+    animation: floatIn 0.8s ease 0.6s forwards;
+}
+
+@keyframes floatIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+.testimonio-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(74, 158, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.stars svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffd700;
+    filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
+}
+
+.testimonio-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #d0d0d0;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.testimonio-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a9eff 0%, #2a7edf 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+}
+
+.author-info h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.author-info p {
+    font-size: 14px;
+    color: #888;
+}
+
+/* ============================================
+   RESPONSIVE - Diseño Móvil
+   ============================================ */
+@media (max-width: 768px) {
+
+    /* Logo más pequeño en móvil */
+    .nav-glass img {
+        height: 45px;
+    }
+
+    /* Hero header responsive */
+    .hero-header h1 {
+        font-size: 36px;
+    }
+
+    .hero-header p {
+        font-size: 16px;
+    }
+
+    /* Video de fondo responsive */
+    .hero-video {
+        object-fit: cover;
+    }
+
+    /* Autos responsive - tarjeta abajo para no tapar el auto */
+    .auto-showcase {
+        min-height: 900px;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 20px;
+    }
+
+    .auto-showcase.right .auto-content,
+    .auto-showcase.left .auto-content {
+        margin: 0 20px;
+        max-width: calc(100% - 40px);
+        width: calc(100% - 40px);
+    }
+
+    /* Ajustar tamaños de texto en móvil */
+    .auto-content {
+        padding: 30px 25px;
+    }
+
+    .auto-content h2 {
+        font-size: 32px;
+    }
+
+    .auto-content .price {
+        font-size: 28px;
+    }
+
+    .auto-buttons {
+        flex-direction: column;
+    }
+
+    /* Modal responsive */
+    .modal-content {
+        width: 95%;
+        height: 70vh;
+    }
+
+    /* Sección números responsive */
+    .numeros-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .numeros-header h2 {
+        font-size: 36px;
+    }
+
+    .stat-number {
+        font-size: 56px;
+    }
+
+    /* Video responsive en sección números */
+    .numeros-video {
+        padding: 10px;
+    }
+
+    /* Testimonios responsive */
+    .testimonios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonios-header h2 {
+        font-size: 36px;
+    }
+}
